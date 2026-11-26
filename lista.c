@@ -40,7 +40,7 @@ void adicionarNaLista() {
     
     // Fluxo para criação da descrição
     while (1) {
-        printf("Descrição: ");
+        printf("Descrição: \n");
 
         if (fgets(novo->descricao, sizeof(novo->descricao), stdin) == NULL) {
             free(novo);
