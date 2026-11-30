@@ -3,13 +3,6 @@
 #include "lista.h"
 #include "validacao.h"
 
-#ifdef _WIN32
-#include <conio.h>
-#else
-#include <termios.h>
-#include <unistd.h>
-#endif
-
 const char *corStatus(char status) {
     switch (status) {
         case 'C': return COR_VERDE;
@@ -35,26 +28,11 @@ void sanitizarDescricao(char *desc) {
 void aguardarEnter() {
     printf("\nAperte ENTER para voltar ao menu inicial...");
     fflush(stdout);
-#ifdef _WIN32
-    int tecla;
-    do {
-        tecla = _getch();
-    } while (tecla != '\r' && tecla != '\n');
-#else
-    struct termios antigo, novo;
-    tcgetattr(STDIN_FILENO, &antigo);
-    novo = antigo;
-    novo.c_lflag &= ~(tcflag_t)(ICANON | ECHO);
-    tcsetattr(STDIN_FILENO, TCSANOW, &novo);
 
     int tecla;
     do {
         tecla = getchar();
-    } while (tecla != '\n' && tecla != '\r' && tecla != EOF);
-
-    tcsetattr(STDIN_FILENO, TCSANOW, &antigo);
-#endif
-    printf("\n");
+    } while (tecla != '\n' && tecla != EOF);
 }
 
 void limparTela() {
